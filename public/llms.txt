@@ -1,0 +1,26 @@
+# 整体院やまもと
+
+> 鳥取県倉吉市の整体院。院長の山本は「中部の骨盤先生」として、妊婦さん・産後ママの骨盤ケアを中心に、肩こり・腰痛・姿勢のお悩みに対応しています。骨をボキボキ鳴らさないソフトな施術が特徴です。
+
+## 基本情報
+
+- 所在地: 鳥取県倉吉市（駐車場完備・お子様連れ歓迎）
+- 得意分野: 産後骨盤矯正、妊婦整体、肩こり、腰痛、姿勢改善、自律神経の不調
+- 継続プラン: こつばん調整受け放題コース（整体のサブスク）
+- 予約・相談: LINE公式アカウント（24時間受付）
+- Instagram: https://www.instagram.com/chiro_takahiro/
+
+## 主なページ
+
+- [トップ](https://yamamoto-hp.vercel.app/)
+- [施術メニュー](https://yamamoto-hp.vercel.app/services)
+- [初めての方へ](https://yamamoto-hp.vercel.app/first-visit)
+- [お客様の声](https://yamamoto-hp.vercel.app/reviews)
+- [よくある質問](https://yamamoto-hp.vercel.app/faq)
+- [アクセス](https://yamamoto-hp.vercel.app/access)
+- [お問い合わせ](https://yamamoto-hp.vercel.app/contact)
+- [ブログ一覧](https://yamamoto-hp.vercel.app/blog)
+
+## ブログ記事一覧
+
+最新の記事一覧は https://yamamoto-hp.vercel.app/sitemap.xml を参照してください。

@@ -7,7 +7,69 @@ export async function generateMetadata({ params }) {
     return {
         title: `${postData.title} | 整体院やまもと`,
         description: postData.description,
+        alternates: { canonical: `/blog/${id}` },
+        openGraph: {
+            title: postData.title,
+            description: postData.description,
+            url: `/blog/${id}`,
+            siteName: '整体院やまもと',
+            locale: 'ja_JP',
+            type: 'article',
+            publishedTime: postData.date,
+            images: [{ url: '/images/top_hero.jpg', width: 1200, height: 630 }],
+        },
     };
+}
+
+const SITE_URL = 'https://yamamoto-hp.vercel.app';
+
+function buildJsonLd(postData) {
+    const url = `${SITE_URL}/blog/${postData.id}`;
+    const items = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: postData.title,
+            description: postData.description,
+            datePublished: postData.date,
+            dateModified: postData.updated || postData.date,
+            inLanguage: 'ja',
+            mainEntityOfPage: url,
+            url,
+            image: `${SITE_URL}/images/top_hero.jpg`,
+            author: {
+                '@type': 'Person',
+                name: '山本',
+                alternateName: '中部の骨盤先生',
+                jobTitle: '整体院やまもと 院長',
+            },
+            publisher: {
+                '@type': 'Organization',
+                name: '整体院やまもと',
+                url: SITE_URL,
+                address: {
+                    '@type': 'PostalAddress',
+                    addressLocality: '倉吉市',
+                    addressRegion: '鳥取県',
+                    addressCountry: 'JP',
+                },
+            },
+        },
+    ];
+
+    if (Array.isArray(postData.faq) && postData.faq.length > 0) {
+        items.push({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: postData.faq.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+        });
+    }
+
+    return items;
 }
 
 // Generate static params for export
@@ -24,6 +86,10 @@ export default async function Post({ params }) {
 
     return (
         <div className="section">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(postData)) }}
+            />
             <div className="container" style={{ maxWidth: '800px' }}>
                 <div style={{ marginBottom: '30px' }}>
                     <Link href="/blog" style={{ color: '#8EB8B8', textDecoration: 'none' }}>
